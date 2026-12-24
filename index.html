@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delhivery Express - Track Your Package</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+    body { background: #f4f6f9; color: #333; line-height: 1.6; }
+    .container { max-width: 900px; margin: 40px auto; padding: 20px; }
+    header { text-align: center; margin-bottom: 30px; }
+    header img { width: 180px; }
+    h1 { color: #0033a0; font-size: 24px; margin: 10px 0; }
+    .track-form { text-align: center; margin: 20px 0; }
+    .track-form input { padding: 12px; width: 70%; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; }
+    .track-form button { padding: 12px 20px; background: #0033a0; color: white; border: none; cursor: pointer; border-radius: 4px; }
+    .result { background: white; padding: 20px; border-radius: 8px; margin-top: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .status { margin: 15px 0; font-weight: 500; }
+    .eta { color: #d32f2f; font-weight: 700; font-size: 18px; }
+    .timeline { margin: 20px 0; }
+    .event { padding: 10px; border-left: 3px solid #0033a0; margin: 10px 0; background: #f1f8ff; }
+    footer { text-align: center; margin-top: 50px; color: #777; font-size: 14px; }
+    .edit-mode { margin-top: 20px; font-size: 14px; color: #d32f2f; }
+    .edit-mode input, .edit-mode button { padding: 8px; margin: 5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="logo.png" alt="Delhivery Logo" onerror="this.src='https://delhivery.com/wp-content/uploads/2020/07/delhivery-logo.png';"/>
+      <h1>Track Your Shipment</h1>
+    </header>
+
+    <div class="track-form">
+      <input type="text" id="awb" placeholder="Enter Fake Tracking ID (e.g. DH123456789IN)" />
+      <button onclick="track()">Track</button>
+    </div>
+
+    <div id="result" style="display:none;" class="result">
+      <h2>Shipment Update</h2>
+      <p><strong>AWB:</strong> <span id="awb-display"></span></p>
+      <p class="status">Status: <span id="status">Out for Delivery</span></p>
+      <p class="eta">Expected Delivery: <span id="eta">June 15, 2025, 6:00 PM</span></p>
+
+      <div class="timeline">
+        <div class="event">📦 Order Placed – June 10, 2025</div>
+        <div class="event">🚛 Shipped – June 11, 2025</div>
+        <div class="event">📍 In Transit – June 12, 2025</div>
+        <div class="event">🏙️ Arrived at Local Hub – June 14, 2025</div>
+        <div class="event">🚴 Out for Delivery – June 15, 2025</div>
+      </div>
+
+      <!-- EDIT MODE -->
+      <div class="edit-mode">
+        <h3>🔐 Admin Mode (You Only)</h3>
+        <input type="text" id="new-eta" placeholder="New ETA (e.g. July 20, 2025)" />
+        <button onclick="updateETA()">Update ETA</button>
+        <p id="saved" style="display:none; color:green;">Saved! Refresh to see.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Load saved ETA
+    const savedETA = localStorage.getItem("fakeETA") || "June 15, 2025, 6:00 PM";
+    
+    function track() {
+      const awb = document.getElementById("awb").value.trim();
+      if (!awb) return alert("Enter a tracking ID");
+      
+      document.getElementById("awb-display").textContent = awb;
+      document.getElementById("eta").textContent = savedETA;
+      document.getElementById("result").style.display = "block";
+    }
+
+    function updateETA() {
+      const newETA = document.getElementById("new-eta").value.trim();
+      if (!newETA) return alert("Enter new ETA");
+      localStorage.setItem("fakeETA", newETA);
+      document.getElementById("saved").style.display = "block";
+    }
+  </script>
+
+  <footer>
+  </footer>
+</body>
+</html>
