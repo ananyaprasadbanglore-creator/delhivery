@@ -33,7 +33,7 @@
     </header>
 
     <div class="track-form">
-      <input type="text" id="awb" placeholder="Enter Fake Tracking ID (e.g. DH123456789IN)" />
+      <input type="text" id="awb" placeholder="Enter Tracking ID (e.g. DH123456789IN)" />
       <button onclick="track()">Track</button>
     </div>
 
@@ -41,14 +41,14 @@
       <h2>Shipment Update</h2>
       <p><strong>AWB:</strong> <span id="awb-display"></span></p>
       <p class="status">Status: <span id="status">Out for Delivery</span></p>
-      <p class="eta">Expected Delivery: <span id="eta">June 15, 2025, 6:00 PM</span></p>
+      <p class="eta">Expected Delivery: <span id="eta"></span></p>
 
       <div class="timeline">
-        <div class="event">📦 Order Placed – June 10, 2025</div>
-        <div class="event">🚛 Shipped – June 11, 2025</div>
-        <div class="event">📍 In Transit – June 12, 2025</div>
-        <div class="event">🏙️ Arrived at Local Hub – June 14, 2025</div>
-        <div class="event">🚴 Out for Delivery – June 15, 2025</div>
+        <div class="event"></div>
+        <div class="event">🚛 Shipped – december 25, 2026</div>
+        <div class="event"></div>
+        <div class="event">🏙️ Arrived at Local Hub</div>
+        <div class="event">🚴 Out for Delivery</div>
       </div>
 
       <!-- EDIT MODE -->
@@ -63,7 +63,7 @@
 
   <script>
     // Load saved ETA
-    const savedETA = localStorage.getItem("fakeETA") || "June 15, 2025, 6:00 PM";
+    const savedETA = localStorage.getItem("ETA") || "June 15, 2025, 6:00 PM";
     
     function track() {
       const awb = document.getElementById("awb").value.trim();
@@ -77,7 +77,7 @@
     function updateETA() {
       const newETA = document.getElementById("new-eta").value.trim();
       if (!newETA) return alert("Enter new ETA");
-      localStorage.setItem("fakeETA", newETA);
+      localStorage.setItem("ETA", newETA);
       document.getElementById("saved").style.display = "block";
     }
   </script>
